@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package methods;
+
+// ----
+
+message SetFreqI {
+  uint32 freq = 1;
+}
+
+// ----
+
+message ScanR {
+  repeated uint32 devices = 1;
+}
+
+// ----
+
+message ReadRegI {
+  uint32 addr = 1;
+  uint32 reg = 2;
+}
+
+message ReadRegR {
+  uint32 val = 1;
+}
+
+// ----
+
+message WriteRegI {
+  uint32 addr = 1;
+  uint32 reg = 2;
+  uint32 val = 3;
+}
+
+// ----
+
+message BurstReadI {
+  uint32 addr = 1;
+  uint32 reg = 2;
+  uint32 size = 3;
+}
+
+message BurstReadR {
+  bytes data = 1;
+}
+
+// ----
+
+message BurstWriteI {
+  uint32 addr = 1;
+  uint32 reg = 2;
+  bytes data = 3;
+}
